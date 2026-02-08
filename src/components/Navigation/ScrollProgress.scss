@@ -1,0 +1,19 @@
+@import '../../styles/variables';
+
+.scroll-progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: transparent;
+  z-index: $z-fixed + 1;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background: $gradient-coral-yellow;
+  transform-origin: left;
+  box-shadow: $shadow-glow;
+}

@@ -1,0 +1,288 @@
+/* ========================================
+   CASCADE FLOW - GLOBAL STYLES
+   ======================================== */
+
+@import './variables';
+@import './mixins';
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-weight: $fw-regular;
+  line-height: 1.6;
+  color: $text-primary;
+  background-color: $bg-dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  font-weight: $fw-bold;
+  line-height: 1.2;
+  margin: 0 0 $spacing-md;
+  color: $text-primary;
+}
+
+h1 {
+  font-size: $fs-h1;
+
+  @include tablet {
+    font-size: calc($fs-h1 * 0.7);
+  }
+
+  @include mobile {
+    font-size: calc($fs-h1 * 0.5);
+  }
+}
+
+h2 {
+  font-size: $fs-h2;
+
+  @include tablet {
+    font-size: calc($fs-h2 * 0.8);
+  }
+}
+
+h3 {
+  font-size: $fs-h3;
+}
+
+p {
+  margin: 0 0 $spacing-md;
+  color: $text-secondary;
+  line-height: 1.8;
+}
+
+a {
+  @include link-reset;
+  color: $accent;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $accent-hover;
+  }
+}
+
+button {
+  @include button-reset;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.container {
+  @include container;
+}
+
+.gradient-text {
+  @include gradient-text;
+}
+
+.glass-card {
+  @include glass-card;
+}
+
+/* ========================================
+   APP LAYOUT
+   ======================================== */
+
+.app {
+  position: relative;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Section Styling */
+section {
+  @include section-full-height;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        $text-primary 2px,
+        $text-primary 4px
+      );
+  }
+}
+
+.section-hero {
+  background: $bg-dark;
+}
+
+.section-about {
+  background: linear-gradient(180deg, $bg-dark 0%, $bg-section-alt 100%);
+}
+
+.section-skills {
+  background: $bg-section-alt;
+}
+
+.section-projects {
+  background: linear-gradient(180deg, $bg-section-alt 0%, $bg-dark 100%);
+}
+
+.section-contact {
+  background: $bg-dark;
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $bg-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $slate;
+  border-radius: $radius-full;
+
+  &:hover {
+    background: $turquoise;
+  }
+}
+
+/* ========================================
+   SELECTION STYLING
+   ======================================== */
+
+::selection {
+  background: $coral;
+  color: $bg-dark;
+}
+
+::-moz-selection {
+  background: $coral;
+  color: $bg-dark;
+}
+
+/* ========================================
+   FOCUS STYLES (Accessibility)
+   ======================================== */
+
+:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 4px;
+  border-radius: $radius-sm;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Utility Animation Classes */
+.fade-in {
+  animation: fadeIn 0.6s $ease-smooth;
+}
+
+.slide-up {
+  animation: slideUp 0.6s $ease-smooth;
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}

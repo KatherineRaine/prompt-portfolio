@@ -1,0 +1,156 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  @include flex-center;
+  overflow: hidden;
+
+  .gradient-blob-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: $z-base;
+    filter: blur(80px);
+    opacity: 0.6;
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+    }
+
+    .blob-1 {
+      width: 500px;
+      height: 500px;
+      top: 10%;
+      left: 10%;
+      background: radial-gradient(circle, $coral 0%, transparent 70%);
+    }
+
+    .blob-2 {
+      width: 600px;
+      height: 600px;
+      bottom: 10%;
+      right: 10%;
+      background: radial-gradient(circle, $turquoise 0%, transparent 70%);
+    }
+
+    .blob-3 {
+      width: 400px;
+      height: 400px;
+      top: 40%;
+      right: 30%;
+      background: radial-gradient(circle, $yellow 0%, transparent 70%);
+    }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: $z-dropdown;
+    text-align: center;
+    padding: $spacing-xl;
+
+    .hero-greeting {
+      font-size: $fs-h2;
+      font-weight: $fw-regular;
+      color: $text-secondary;
+      margin-bottom: $spacing-sm;
+
+      @include tablet {
+        font-size: calc($fs-h2 * 0.8);
+      }
+    }
+
+    .hero-name {
+      font-size: $fs-hero;
+      font-weight: $fw-bold;
+      margin: $spacing-md 0;
+      line-height: 1;
+
+      @include tablet {
+        font-size: calc($fs-hero * 0.6);
+      }
+
+      @include mobile {
+        font-size: calc($fs-hero * 0.4);
+      }
+    }
+
+    .hero-subtitle {
+      font-size: $fs-h3;
+      color: $text-secondary;
+      margin: $spacing-xl 0;
+      min-height: 60px;
+      @include flex-center;
+
+      @include tablet {
+        font-size: calc($fs-h3 * 0.85);
+      }
+
+      .typing-text {
+        position: relative;
+
+        .cursor {
+          color: $accent;
+          animation: blink 1s step-end infinite;
+          margin-left: 2px;
+        }
+
+        @keyframes blink {
+          0%, 50% {
+            opacity: 1;
+          }
+          51%, 100% {
+            opacity: 0;
+          }
+        }
+      }
+    }
+
+    .hero-cta {
+      @include button-reset;
+      padding: $spacing-md $spacing-2xl;
+      font-size: $fs-body;
+      font-weight: $fw-semibold;
+      color: $bg-dark;
+      background: $gradient-coral-yellow;
+      border-radius: $radius-full;
+      box-shadow: $shadow-md;
+      transition: all $transition-medium;
+      cursor: pointer;
+
+      &:hover {
+        box-shadow: $shadow-glow;
+      }
+
+      @include mobile {
+        padding: $spacing-sm $spacing-xl;
+      }
+    }
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: $spacing-2xl;
+    left: 50%;
+    transform: translateX(-50%);
+    @include flex-center;
+    flex-direction: column;
+    gap: $spacing-sm;
+    color: $text-muted;
+    font-size: $fs-small;
+    z-index: $z-dropdown;
+
+    .scroll-arrow {
+      font-size: $fs-h3;
+      color: $accent;
+    }
+
+    @include mobile {
+      bottom: $spacing-lg;
+    }
+  }
+}

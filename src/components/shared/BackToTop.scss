@@ -1,0 +1,45 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.back-to-top {
+  @include button-reset;
+  position: fixed;
+  bottom: $spacing-2xl;
+  right: $spacing-2xl;
+  width: 50px;
+  height: 50px;
+  @include flex-center;
+  background: $gradient-coral-yellow;
+  color: $bg-dark;
+  border-radius: 50%;
+  box-shadow: $shadow-lg;
+  z-index: $z-fixed;
+  cursor: pointer;
+  transition: all $transition-medium;
+
+  &:hover {
+    box-shadow: $shadow-lg, $shadow-glow;
+  }
+
+  svg {
+    font-size: 1.2rem;
+  }
+
+  @include tablet {
+    bottom: $spacing-xl;
+    right: $spacing-xl;
+    width: 45px;
+    height: 45px;
+  }
+
+  @include mobile {
+    bottom: $spacing-lg;
+    right: $spacing-lg;
+    width: 40px;
+    height: 40px;
+
+    svg {
+      font-size: 1rem;
+    }
+  }
+}

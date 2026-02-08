@@ -1,0 +1,8 @@
+@import './styles/variables';
+@import './styles/mixins';
+
+.app {
+  position: relative;
+  width: 100%;
+  overflow-x: hidden;
+}

@@ -1,0 +1,90 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.floating-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-fixed;
+  padding: $spacing-md 0;
+
+  @include glass-card;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+
+  .nav-container {
+    @include container;
+    @include flex-between;
+  }
+
+  .nav-brand {
+    .brand-button {
+      @include button-reset;
+      font-family: $font-heading;
+      font-size: 1.5rem;
+      font-weight: $fw-bold;
+      @include gradient-text;
+      transition: transform $transition-fast;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: $spacing-lg;
+
+    @include tablet {
+      gap: $spacing-md;
+    }
+
+    @include mobile {
+      display: none;
+    }
+
+    li {
+      list-style: none;
+    }
+
+    .nav-link {
+      @include button-reset;
+      position: relative;
+      font-family: $font-body;
+      font-size: $fs-body;
+      font-weight: $fw-medium;
+      color: $text-secondary;
+      padding: $spacing-xs $spacing-sm;
+      transition: color $transition-fast;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 2px;
+        background: $gradient-coral-yellow;
+        transition: width $transition-medium;
+      }
+
+      &:hover,
+      &.active {
+        color: $text-primary;
+      }
+
+      &.active::after {
+        width: 80%;
+      }
+
+      &:hover::after {
+        width: 100%;
+      }
+    }
+  }
+}

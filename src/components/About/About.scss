@@ -1,0 +1,265 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.about {
+  color: $text-primary;
+
+  .section-title {
+    font-size: $fs-h1;
+    text-align: center;
+    margin-bottom: $spacing-3xl;
+
+    @include tablet {
+      font-size: calc($fs-h1 * 0.8);
+      margin-bottom: $spacing-2xl;
+    }
+  }
+
+  .about-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-3xl;
+  }
+
+  // Intro Section
+  .about-intro {
+    @include glass-card;
+    padding: $spacing-xl;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: $spacing-xl;
+    align-items: center;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      text-align: center;
+    }
+
+    .intro-image {
+      img {
+        width: 100%;
+        height: auto;
+        border-radius: $radius-lg;
+        box-shadow: $shadow-md;
+        border: 3px solid rgba($coral, 0.3);
+      }
+    }
+
+    .intro-text {
+      p {
+        margin-bottom: $spacing-md;
+        line-height: 1.8;
+        color: $text-secondary;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
+  // Experience Section
+  .about-experience {
+    .subsection-title {
+      font-size: $fs-h2;
+      text-align: center;
+      margin-bottom: $spacing-2xl;
+      @include gradient-text($gradient-turquoise-slate);
+
+      @include tablet {
+        font-size: calc($fs-h2 * 0.85);
+      }
+    }
+  }
+
+  // Timeline Styles
+  .timeline {
+    position: relative;
+    padding: $spacing-xl 0;
+
+    .timeline-line {
+      position: absolute;
+      left: 30px;
+      top: 0;
+      width: 3px;
+      background: $gradient-coral-yellow;
+      border-radius: $radius-full;
+
+      @include tablet {
+        left: 20px;
+      }
+
+      @include mobile {
+        left: 15px;
+        width: 2px;
+      }
+    }
+
+    .timeline-content {
+      position: relative;
+      z-index: $z-dropdown;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 80px;
+      margin-bottom: $spacing-2xl;
+
+      @include tablet {
+        padding-left: 60px;
+      }
+
+      @include mobile {
+        padding-left: 45px;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .timeline-dot {
+        position: absolute;
+        left: 20px;
+        top: 30px;
+        width: 20px;
+        height: 20px;
+        background: $gradient-coral-yellow;
+        border-radius: 50%;
+        box-shadow: 0 0 20px rgba($coral, 0.5);
+        border: 4px solid $bg-dark;
+
+        @include tablet {
+          left: 12px;
+          width: 16px;
+          height: 16px;
+          border-width: 3px;
+        }
+
+        @include mobile {
+          left: 8px;
+          width: 14px;
+          height: 14px;
+          border-width: 3px;
+        }
+      }
+    }
+  }
+
+  // Experience Card
+  .experience-card {
+    @include glass-card;
+    padding: $spacing-xl;
+    transition: transform $transition-medium, box-shadow $transition-medium;
+
+    &:hover {
+      transform: translateX(10px);
+      box-shadow: $shadow-lg;
+    }
+
+    @include tablet {
+      padding: $spacing-lg;
+    }
+
+    .experience-header {
+      display: flex;
+      align-items: flex-start;
+      gap: $spacing-lg;
+      margin-bottom: $spacing-lg;
+
+      @include mobile {
+        flex-direction: column;
+        gap: $spacing-md;
+      }
+
+      .experience-logo {
+        flex-shrink: 0;
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: $radius-md;
+        padding: $spacing-sm;
+        @include flex-center;
+
+        @include mobile {
+          width: 60px;
+          height: 60px;
+        }
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+      }
+
+      .experience-title {
+        flex: 1;
+
+        h3 {
+          font-size: $fs-h3;
+          margin-bottom: $spacing-xs;
+          color: $text-primary;
+
+          @include mobile {
+            font-size: calc($fs-h3 * 0.9);
+          }
+        }
+
+        .position {
+          font-size: $fs-body;
+          color: $accent;
+          font-weight: $fw-medium;
+          margin-bottom: $spacing-xs;
+        }
+
+        .period {
+          font-size: $fs-small;
+          color: $text-muted;
+          font-style: italic;
+        }
+      }
+    }
+
+    .experience-description {
+      margin-bottom: $spacing-md;
+
+      p {
+        margin-bottom: $spacing-md;
+        color: $text-secondary;
+        line-height: 1.8;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .experience-highlights {
+      list-style: none;
+      padding: 0;
+      margin: $spacing-md 0 0;
+
+      li {
+        position: relative;
+        padding-left: $spacing-lg;
+        margin-bottom: $spacing-sm;
+        color: $text-secondary;
+        font-size: $fs-small;
+
+        &:before {
+          content: '▹';
+          position: absolute;
+          left: 0;
+          color: $accent;
+          font-size: 1.2em;
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
+

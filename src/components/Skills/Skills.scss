@@ -1,0 +1,219 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.skills {
+  color: $text-primary;
+
+  .section-title {
+    font-size: $fs-h1;
+    text-align: center;
+    margin-bottom: $spacing-3xl;
+
+    @include tablet {
+      font-size: calc($fs-h1 * 0.8);
+      margin-bottom: $spacing-2xl;
+    }
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-lg;
+    margin-bottom: $spacing-2xl;
+
+    @include tablet {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: $spacing-md;
+    }
+
+    @include mobile {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .skill-card {
+    @include glass-card;
+    padding: $spacing-xl $spacing-lg;
+    text-align: center;
+    cursor: pointer;
+    transition: all $transition-medium;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: $gradient-coral-yellow;
+      transform: scaleX(0);
+      transition: transform $transition-medium;
+    }
+
+    &:hover::before,
+    &.active::before {
+      transform: scaleX(1);
+    }
+
+    &.active {
+      border-color: rgba($coral, 0.5);
+      box-shadow: $shadow-glow;
+    }
+
+    @include tablet {
+      padding: $spacing-lg $spacing-md;
+    }
+
+    .skill-icon {
+      font-size: 3rem;
+      margin-bottom: $spacing-md;
+
+      @include tablet {
+        font-size: 2.5rem;
+      }
+    }
+
+    .skill-name {
+      font-size: $fs-h3;
+      margin-bottom: $spacing-xs;
+      color: $text-primary;
+
+      @include tablet {
+        font-size: calc($fs-h3 * 0.85);
+      }
+
+      @include mobile {
+        font-size: calc($fs-h3 * 0.75);
+      }
+    }
+
+    .skill-category {
+      font-size: $fs-small;
+      color: $accent;
+      font-weight: $fw-medium;
+    }
+  }
+
+  .skill-detail {
+    margin-top: $spacing-xl;
+    padding: $spacing-2xl;
+    overflow: hidden;
+
+    @include tablet {
+      padding: $spacing-xl;
+    }
+
+    @include mobile {
+      padding: $spacing-lg;
+    }
+
+    .skill-detail-header {
+      margin-bottom: $spacing-xl;
+
+      .skill-detail-title {
+        display: flex;
+        align-items: center;
+        gap: $spacing-md;
+        margin-bottom: $spacing-lg;
+
+        .skill-detail-icon {
+          font-size: 2.5rem;
+
+          @include mobile {
+            font-size: 2rem;
+          }
+        }
+
+        h3 {
+          font-size: $fs-h2;
+          margin: 0;
+          @include gradient-text($gradient-turquoise-slate);
+
+          @include tablet {
+            font-size: calc($fs-h2 * 0.85);
+          }
+        }
+      }
+
+      .skill-detail-meta {
+        display: flex;
+        align-items: center;
+        gap: $spacing-md;
+        flex-wrap: wrap;
+
+        .experience {
+          font-size: $fs-body;
+          color: $text-secondary;
+          font-weight: $fw-medium;
+          background: rgba($turquoise, 0.1);
+          padding: $spacing-xs $spacing-md;
+          border-radius: $radius-full;
+        }
+
+        .proficiency-bar {
+          flex: 1;
+          min-width: 200px;
+          height: 8px;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: $radius-full;
+          overflow: hidden;
+
+          @include mobile {
+            min-width: 100%;
+          }
+
+          .proficiency-fill {
+            height: 100%;
+            background: $gradient-coral-yellow;
+            border-radius: $radius-full;
+          }
+        }
+
+        .proficiency-text {
+          font-size: $fs-body;
+          color: $accent;
+          font-weight: $fw-bold;
+          min-width: 45px;
+        }
+      }
+    }
+
+    .skill-detail-content {
+      margin-bottom: $spacing-lg;
+
+      p {
+        margin-bottom: $spacing-md;
+        color: $text-secondary;
+        line-height: 1.8;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-sm;
+
+      .skill-tag {
+        display: inline-block;
+        padding: $spacing-xs $spacing-md;
+        background: rgba($turquoise, 0.15);
+        color: $text-primary;
+        border-radius: $radius-full;
+        font-size: $fs-small;
+        border: 1px solid rgba($turquoise, 0.3);
+        transition: all $transition-fast;
+
+        &:hover {
+          background: rgba($turquoise, 0.25);
+          border-color: rgba($turquoise, 0.5);
+        }
+      }
+    }
+  }
+}
