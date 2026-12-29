@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 
 const ContactForm = () => {
@@ -57,17 +56,13 @@ const ContactForm = () => {
   };
 
   return (
-    <motion.form
+    <form
       ref={formRef}
-      className="contact-form glass-card"
+      className="contact-form"
       onSubmit={handleSubmit}
-      initial={{ opacity: 0, x: -30 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: 0.2 }}
     >
       <div className="form-row">
-        <div className="form-group">
+        <div>
           <label htmlFor="name">Name</label>
           <input
             type="text"
@@ -80,7 +75,7 @@ const ContactForm = () => {
           />
         </div>
 
-        <div className="form-group">
+        <div>
           <label htmlFor="email">Email</label>
           <input
             type="email"
@@ -94,7 +89,7 @@ const ContactForm = () => {
         </div>
       </div>
 
-      <div className="form-group">
+      <div>
         <label htmlFor="subject">Subject</label>
         <input
           type="text"
@@ -107,7 +102,7 @@ const ContactForm = () => {
         />
       </div>
 
-      <div className="form-group">
+      <div>
         <label htmlFor="message">Message</label>
         <textarea
           id="message"
@@ -121,25 +116,21 @@ const ContactForm = () => {
       </div>
 
       {status.message && (
-        <motion.div
+        <div
           className={`form-status ${status.type}`}
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
         >
           {status.message}
-        </motion.div>
+        </div>
       )}
 
-      <motion.button
+      <button
         type="submit"
-        className="submit-button"
+        className="button"
         disabled={isSubmitting}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
       >
         {isSubmitting ? 'Sending...' : 'Send Message'}
-      </motion.button>
-    </motion.form>
+      </button>
+    </form>
   );
 };
 

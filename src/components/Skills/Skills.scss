@@ -2,45 +2,18 @@
 // Desktop: a dial with the description inside it.
 // Under 720px: an edge-on wheel with the description below it.
 
-@font-face {
-  font-family: 'Nexa Heavy';
-  src: url('../../assets/fonts/Nexa-Heavy.ttf') format('truetype');
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Nexa Extra Light';
-  src: url('../../assets/fonts/Nexa-ExtraLight.ttf') format('truetype');
-  font-display: swap;
-}
-
-.section-skills {
-  display: block;
-  padding: 0;
-  background: #3b2c35;
-}
-
-.section-skills::before {
-  content: none;
-}
-
 .skills-rotary {
-  --mint: #a5ffd6;
-  --plum: #563456;
-  --rim: #45293f;
-  --well: #2f222a;
-  --muted: #b9a3ba;
-  --header: 84px;
-  --dial: clamp(628px, calc(100vh - var(--header) - 52px), 940px);
+  --header: 64px;
+  --dial: clamp(628px, calc(100vh - var(--nav) - var(--header) - 52px), 940px);
   --rim-width: calc(var(--dial) * 0.122);
   --hole: calc(var(--dial) * 0.088);
   --face: calc(var(--dial) - var(--rim-width) * 2);
   --inset: calc(var(--face) * 0.045);
   position: relative;
   z-index: 1;
-  min-height: 100vh;
-  background: #3b2c35;
-  color: #fff;
+  min-height: calc(100vh - var(--nav));
+  background: var(--bg);
+  color: var(--text);
   overflow: hidden;
 }
 
@@ -54,14 +27,14 @@
   height: var(--header);
   display: grid;
   place-items: center;
-  background: #352f3b;
-  border-bottom: 3px solid var(--mint);
+  background: var(--deep);
+  border-bottom: 3px solid var(--accent);
 }
 
 .rotary-header h2 {
   margin: 0;
-  font: 400 44px/1 'Nexa Heavy', sans-serif;
-  color: var(--mint);
+  font: 400 34px/1 var(--heading);
+  color: var(--accent);
 }
 
 .rotary-arrow {
@@ -71,7 +44,7 @@
   width: 38px;
   height: 27px;
   transform: translateX(-50%);
-  background: var(--mint);
+  background: var(--accent);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
@@ -112,7 +85,7 @@
   transform: rotate(var(--angle));
   background: repeating-conic-gradient(
     from -0.35deg,
-    rgba(165, 255, 214, 0.5) 0deg 0.7deg,
+    color-mix(in srgb, var(--accent) 50%, transparent) 0deg 0.7deg,
     transparent 0.7deg 8deg
   );
   -webkit-mask: radial-gradient(closest-side, transparent 97.6%, #000 97.8% 99.4%, transparent 99.6%);
@@ -131,7 +104,7 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: var(--well);
+  background: var(--deep);
   box-shadow: inset 0 4px 9px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.1);
   color: var(--muted);
   font-size: calc(var(--hole) * 0.56);
@@ -153,21 +126,21 @@
 }
 
 .rotary-icon:hover {
-  color: #fff;
+  color: var(--text);
 }
 
 .rotary-icon[aria-selected='true'] {
-  color: var(--mint);
-  box-shadow: inset 0 4px 9px rgba(0, 0, 0, 0.55), 0 0 0 3px var(--mint);
+  color: var(--accent);
+  box-shadow: inset 0 4px 9px rgba(0, 0, 0, 0.55), 0 0 0 3px var(--accent);
 }
 
 .rotary-icon.is-todo:not([aria-selected='true']) {
-  outline: 2px dashed #ffdfaf;
+  outline: 2px dashed var(--accent-2);
   outline-offset: 2px;
 }
 
 .rotary-icon:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--text);
   outline-offset: 4px;
   border-radius: 50%;
 }
@@ -180,8 +153,8 @@
   height: var(--face);
   border-radius: 50%;
   overflow: hidden;
-  background: var(--plum);
-  box-shadow: 0 0 0 5px var(--well), 0 4px 16px 5px rgba(0, 0, 0, 0.35);
+  background: var(--surface);
+  box-shadow: 0 0 0 5px var(--deep), 0 4px 16px 5px rgba(0, 0, 0, 0.35);
   text-align: center;
 }
 
@@ -217,14 +190,14 @@
 
 .rotary-face h3 {
   margin: 0 0 0.35em;
-  font: 400 calc(var(--dial) * 0.036)/1.15 'Nexa Heavy', sans-serif;
-  color: var(--mint);
+  font: 400 calc(var(--dial) * 0.036)/1.15 var(--heading);
+  color: var(--accent);
 }
 
 .rotary-face p {
   margin: 0 0 0.6em;
-  font: 300 clamp(14px, calc(var(--dial) * 0.0205), 18px)/1.45 'Nexa Extra Light', sans-serif;
-  color: #fff;
+  font: 300 clamp(14px, calc(var(--dial) * 0.0205), 18px)/1.45 var(--body);
+  color: var(--text);
 }
 
 .rotary-face p:last-child {
@@ -243,10 +216,10 @@
   display: inline-block;
   margin: 4px 4px 0;
   padding: 6px 12px 5px;
-  border: 1px solid var(--mint);
+  border: 1px solid var(--accent);
   border-radius: 99px;
-  font: 400 clamp(13px, calc(var(--dial) * 0.017), 15px)/1.2 'Nexa Heavy', sans-serif;
-  color: var(--mint);
+  font: 400 clamp(13px, calc(var(--dial) * 0.017), 15px)/1.2 var(--heading);
+  color: var(--accent);
 }
 
 .skill-todo b {
@@ -254,9 +227,9 @@
   margin-right: 6px;
   padding: 3px 10px 2px;
   border-radius: 99px;
-  background: #ffdfaf;
-  color: #3b2c35;
-  font: 400 0.9em/1.3 'Nexa Heavy', sans-serif;
+  background: var(--accent-2);
+  color: var(--deep);
+  font: 400 0.9em/1.3 var(--heading);
 }
 
 // Fallback when a description is too long for the circle: it scrolls.
@@ -284,9 +257,9 @@
     transform: translateX(-50%);
     padding: 7px 12px 6px;
     border-radius: 8px;
-    background: var(--mint);
-    color: #3b2c35;
-    font: 400 15px/1.2 'Nexa Heavy', sans-serif;
+    background: var(--accent);
+    color: var(--deep);
+    font: 400 15px/1.2 var(--heading);
     white-space: nowrap;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     opacity: 0;
@@ -324,12 +297,12 @@
 
 @media (max-width: 719px) {
   .skills-rotary {
-    --header: 68px;
+    --header: 60px;
     --radius: min(46vw, 190px);
   }
 
   .rotary-header h2 {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .rotary-stage {
@@ -346,8 +319,8 @@
     height: 132px;
     margin: 34px auto 0;
     border-radius: 10px;
-    background: var(--well);
-    box-shadow: 0 0 0 5px var(--well), 0 10px 24px rgba(0, 0, 0, 0.4);
+    background: var(--deep);
+    box-shadow: 0 0 0 5px var(--deep), 0 10px 24px rgba(0, 0, 0, 0.4);
     perspective: 1100px;
     overflow: hidden;
     touch-action: pan-y;
@@ -363,9 +336,9 @@
     pointer-events: none;
     background: linear-gradient(
       90deg,
-      rgba(24, 14, 21, 0.92),
+      color-mix(in srgb, var(--deep) 92%, transparent),
       transparent 34% 66%,
-      rgba(24, 14, 21, 0.92)
+      color-mix(in srgb, var(--deep) 92%, transparent)
     );
   }
 
@@ -391,7 +364,7 @@
   }
 
   .rotary-icon[aria-selected='true'] {
-    background: var(--plum);
+    background: var(--surface);
     box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.1), inset -2px 0 0 rgba(0, 0, 0, 0.4);
   }
 

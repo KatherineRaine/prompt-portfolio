@@ -1,261 +1,105 @@
-@import '../../styles/variables';
-@import '../../styles/mixins';
+.contact-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px;
 
-.contact {
-  color: $text-primary;
-
-  .section-title {
-    font-size: $fs-h1;
-    text-align: center;
-    margin-bottom: $spacing-md;
-
-    @include tablet {
-      font-size: calc($fs-h1 * 0.8);
-    }
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .contact-intro {
-    text-align: center;
-    font-size: $fs-body;
-    color: $text-secondary;
-    max-width: 600px;
-    margin: 0 auto $spacing-3xl;
-    line-height: 1.8;
+.contact-form {
+  display: grid;
+  gap: 18px;
 
-    @include tablet {
-      margin-bottom: $spacing-2xl;
-    }
-  }
-
-  .contact-content {
+  .form-row {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: $spacing-xl;
-    margin-bottom: $spacing-3xl;
-
-    @include tablet {
-      grid-template-columns: 1fr;
-      gap: $spacing-lg;
-    }
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 18px;
   }
 
-  /* Contact Form */
-  .contact-form {
-    padding: $spacing-2xl;
-
-    @include tablet {
-      padding: $spacing-xl;
-    }
-
-    @include mobile {
-      padding: $spacing-lg;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: $spacing-md;
-
-      @include mobile {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .form-group {
-      margin-bottom: $spacing-lg;
-
-      label {
-        display: block;
-        margin-bottom: $spacing-xs;
-        color: $text-primary;
-        font-weight: $fw-medium;
-        font-size: $fs-small;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-
-      input,
-      textarea {
-        width: 100%;
-        padding: $spacing-md;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: $radius-md;
-        color: $text-primary;
-        font-family: $font-body;
-        font-size: $fs-body;
-        transition: all $transition-fast;
-
-        &:focus {
-          outline: none;
-          border-color: $accent;
-          background: rgba(255, 255, 255, 0.08);
-        }
-
-        &::placeholder {
-          color: $text-muted;
-        }
-      }
-
-      textarea {
-        resize: vertical;
-        min-height: 120px;
-      }
-    }
-
-    .form-status {
-      padding: $spacing-md;
-      border-radius: $radius-md;
-      margin-bottom: $spacing-lg;
-      text-align: center;
-      font-weight: $fw-medium;
-
-      &.success {
-        background: rgba($success, 0.2);
-        color: $success;
-        border: 1px solid rgba($success, 0.4);
-      }
-
-      &.error {
-        background: rgba($error, 0.2);
-        color: $error;
-        border: 1px solid rgba($error, 0.4);
-      }
-    }
-
-    .submit-button {
-      @include button-reset;
-      width: 100%;
-      padding: $spacing-md $spacing-xl;
-      background: $gradient-coral-yellow;
-      color: $bg-dark;
-      font-weight: $fw-semibold;
-      font-size: $fs-body;
-      border-radius: $radius-md;
-      cursor: pointer;
-      transition: all $transition-medium;
-
-      &:hover:not(:disabled) {
-        box-shadow: $shadow-glow;
-      }
-
-      &:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-      }
-    }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--heading);
+    font-size: 15px;
   }
 
-  /* Contact Info */
-  .contact-info {
-    padding: $spacing-2xl;
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 14px 11px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--deep);
+    color: var(--text);
+    font: inherit;
+    resize: vertical;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  .button {
+    justify-self: start;
+  }
+}
+
+.form-status {
+  padding: 12px 16px;
+  border-left: 4px solid var(--accent);
+  background: var(--deep);
+
+  &.error {
+    border-color: var(--accent-2);
+  }
+}
+
+.contact-info {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+
+  a,
+  button {
     display: flex;
-    flex-direction: column;
-    gap: $spacing-xl;
+    align-items: center;
+    gap: 14px;
+    min-height: 46px;
+    text-align: left;
+    text-decoration: none;
+    overflow-wrap: anywhere;
 
-    @include tablet {
-      padding: $spacing-xl;
-    }
-
-    h3 {
-      font-size: $fs-h3;
-      @include gradient-text($gradient-turquoise-slate);
-      margin-bottom: $spacing-md;
-    }
-
-    h4 {
-      font-size: $fs-body;
-      color: $text-secondary;
-      margin-bottom: $spacing-sm;
-      font-weight: $fw-medium;
-    }
-
-    .social-links {
-      display: flex;
-      flex-direction: column;
-      gap: $spacing-md;
-
-      .social-link {
-        @include link-reset;
-        display: flex;
-        align-items: center;
-        gap: $spacing-md;
-        padding: $spacing-md;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: $radius-md;
-        color: $text-primary;
-        transition: all $transition-medium;
-
-        &:hover {
-          background: rgba($accent, 0.1);
-          border-color: rgba($accent, 0.3);
-          transform: translateX(5px);
-        }
-
-        svg {
-          font-size: 1.5rem;
-          color: $accent;
-        }
-
-        span {
-          font-weight: $fw-medium;
-        }
-      }
-    }
-
-    .direct-contact {
-      .email-button {
-        @include button-reset;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: $spacing-md;
-        padding: $spacing-md;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: $radius-md;
-        color: $text-primary;
-        cursor: pointer;
-        transition: all $transition-medium;
-        text-align: left;
-
-        &:hover {
-          background: rgba($turquoise, 0.1);
-          border-color: rgba($turquoise, 0.3);
-        }
-
-        svg {
-          font-size: 1.5rem;
-          color: $turquoise;
-          flex-shrink: 0;
-        }
-
-        span {
-          font-weight: $fw-medium;
-          word-break: break-all;
-        }
-      }
-
-      .email-hint {
-        font-size: $fs-small;
-        color: $text-muted;
-        margin-top: $spacing-xs;
-        font-style: italic;
-      }
+    &:hover {
+      color: var(--accent);
     }
   }
 
-  /* Footer */
-  .contact-footer {
-    text-align: center;
-    padding: $spacing-xl 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-
-    p {
-      color: $text-muted;
-      font-size: $fs-small;
-      margin: 0;
-    }
+  a:first-of-type {
+    margin-top: 14px;
   }
+
+  svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: var(--accent);
+  }
+
+  .contact-hint {
+    margin: 0 0 0 38px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+}
+
+#contact footer {
+  margin-top: 72px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--muted);
 }

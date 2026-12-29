@@ -7,22 +7,21 @@ export const projectsData = [
 
 I started by following some YouTube tutorials to get the basics down, but quickly moved on to implementing my own designs and features. The process taught me about component architecture, state management, routing, and the React ecosystem.
 
-This project evolved significantly from its initial design, incorporating SCSS for styling, Framer Motion for animations, and various React best practices I learned along the way.`,
-    techStack: ['React', 'SCSS', 'Framer Motion', 'EmailJS', 'React Router'],
+This project evolved significantly from its initial design, incorporating SCSS for styling and various React best practices I learned along the way.`,
+    techStack: ['React', 'SCSS', 'EmailJS'],
     category: 'Web Development',
     image: '/assets/images/projects/portfolio-screenshot.png',
     video: null,
     links: {
-      github: 'https://github.com/BenjaminRaine/raine-and-sleek',
+      github: 'https://github.com/KatherineRaine/prompt-portfolio',
       live: null,
       demo: null
     },
     features: [
       'Responsive single-page application',
       'Smooth scroll navigation',
-      'Animated components and transitions',
-      'Contact form with EmailJS integration',
-      'Modern glassmorphism design'
+      'Rotary dial for browsing skills',
+      'Contact form with EmailJS integration'
     ]
   },
   {
@@ -36,13 +35,13 @@ The project focuses on creating flexible and reusable prefabs and scripts that c
 Future additions I'm planning include idle audio for atmosphere, haptic feedback for more immersive interactions, and improved attach points for object manipulation.`,
     techStack: ['Unity', 'C#', 'XR Interaction Toolkit', 'VR'],
     category: 'Game Development',
-    image: null,
+    image: '/assets/images/projects/spare-poster.jpg',
     video: '/assets/videos/spare-trailer.mp4',
     links: {
-      github: 'https://github.com/BenjaminRaine/spare-vr-escape-room',
+      github: 'https://github.com/KatherineRaine/spare-vr-escape-room',
       live: null,
       demo: 'https://youtu.be/pEmCKvVpdVo',
-      download: '/downloads/Spare.zip'
+      download: null // TODO: Spare.zip isn't in the repo
     },
     features: [
       'Full VR escape room experience',
@@ -63,10 +62,10 @@ The process uses recursive space partitioning to divide a large area into smalle
 This project really solidified my understanding of data structures and algorithms. I focused heavily on edge cases and writing clean, maintainable code. It was also my first experience with Java Swing for the graphical visualization.`,
     techStack: ['Java', 'Swing', 'Algorithms', 'Data Structures'],
     category: 'Algorithms',
-    image: null,
+    image: '/assets/images/projects/dungeon-gen-poster.jpg',
     video: '/assets/videos/dungeon-gen.mp4',
     links: {
-      github: 'https://github.com/BenjaminRaine/Dungeon-Generator',
+      github: 'https://github.com/KatherineRaine/Dungeon-Generator',
       live: null,
       demo: null
     },

@@ -1,16 +1,35 @@
-/* ========================================
-   CASCADE FLOW - GLOBAL STYLES
-   ======================================== */
+// Every colour on the site comes from the seven palette variables below.
+// Change them here (and in the first entry of data/palettes.js) to recolour it.
 
-@import './variables';
-@import './mixins';
+@font-face {
+  font-family: 'Nexa Heavy';
+  src: url('../assets/fonts/Nexa-Heavy.ttf') format('truetype');
+  font-display: swap;
+}
 
-/* Google Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@font-face {
+  font-family: 'Nexa Extra Light';
+  src: url('../assets/fonts/Nexa-ExtraLight.ttf') format('truetype');
+  font-display: swap;
+}
 
-/* ========================================
-   RESET & BASE STYLES
-   ======================================== */
+:root {
+  --bg: #3b2c35;
+  --surface: #563456;
+  --deep: #2f222a;
+  --accent: #a5ffd6;
+  --accent-2: #ffdfaf;
+  --text: #ffffff;
+  --muted: #c4b0c5;
+
+  // Mixed from the palette, so they follow it.
+  --line: color-mix(in srgb, var(--text) 18%, transparent);
+  --rim: color-mix(in srgb, var(--surface) 55%, var(--deep));
+
+  --heading: 'Nexa Heavy', Arial, sans-serif;
+  --body: 'Nexa Extra Light', Arial, sans-serif;
+  --nav: 56px;
+}
 
 *,
 *::before,
@@ -22,267 +41,117 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  scroll-padding-top: var(--nav);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
-  margin: 0;
-  font-family: $font-body;
-  font-weight: $fw-regular;
-  line-height: 1.6;
-  color: $text-primary;
-  background-color: $bg-dark;
+  background: var(--bg);
+  color: var(--text);
+  font: 300 17px/1.65 var(--body);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
-/* ========================================
-   TYPOGRAPHY
-   ======================================== */
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: $font-heading;
-  font-weight: $fw-bold;
-  line-height: 1.2;
-  margin: 0 0 $spacing-md;
-  color: $text-primary;
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  font-weight: 400;
+  line-height: 1.15;
 }
 
-h1 {
-  font-size: $fs-h1;
-
-  @include tablet {
-    font-size: calc($fs-h1 * 0.7);
-  }
-
-  @include mobile {
-    font-size: calc($fs-h1 * 0.5);
-  }
-}
-
-h2 {
-  font-size: $fs-h2;
-
-  @include tablet {
-    font-size: calc($fs-h2 * 0.8);
-  }
-}
-
-h3 {
-  font-size: $fs-h3;
-}
-
-p {
-  margin: 0 0 $spacing-md;
-  color: $text-secondary;
-  line-height: 1.8;
+p + p {
+  margin-top: 1em;
 }
 
 a {
-  @include link-reset;
-  color: $accent;
-  transition: color $transition-fast;
-
-  &:hover {
-    color: $accent-hover;
-  }
+  color: inherit;
 }
 
 button {
-  @include button-reset;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
-ul, ol {
+ul {
   list-style: none;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+img,
+video {
   display: block;
+  max-width: 100%;
 }
-
-/* ========================================
-   UTILITY CLASSES
-   ======================================== */
-
-.container {
-  @include container;
-}
-
-.gradient-text {
-  @include gradient-text;
-}
-
-.glass-card {
-  @include glass-card;
-}
-
-/* ========================================
-   APP LAYOUT
-   ======================================== */
-
-.app {
-  position: relative;
-  width: 100%;
-  overflow-x: hidden;
-}
-
-/* Section Styling */
-section {
-  @include section-full-height;
-  position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    opacity: 0.03;
-    pointer-events: none;
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        $text-primary 2px,
-        $text-primary 4px
-      );
-  }
-}
-
-.section-hero {
-  background: $bg-dark;
-}
-
-.section-about {
-  background: linear-gradient(180deg, $bg-dark 0%, $bg-section-alt 100%);
-}
-
-.section-skills {
-  background: $bg-section-alt;
-}
-
-.section-projects {
-  background: linear-gradient(180deg, $bg-section-alt 0%, $bg-dark 100%);
-}
-
-.section-contact {
-  background: $bg-dark;
-}
-
-/* ========================================
-   SCROLLBAR STYLING
-   ======================================== */
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: $bg-dark;
-}
-
-::-webkit-scrollbar-thumb {
-  background: $slate;
-  border-radius: $radius-full;
-
-  &:hover {
-    background: $turquoise;
-  }
-}
-
-/* ========================================
-   SELECTION STYLING
-   ======================================== */
-
-::selection {
-  background: $coral;
-  color: $bg-dark;
-}
-
-::-moz-selection {
-  background: $coral;
-  color: $bg-dark;
-}
-
-/* ========================================
-   FOCUS STYLES (Accessibility)
-   ======================================== */
 
 :focus-visible {
-  outline: 2px solid $accent;
-  outline-offset: 4px;
-  border-radius: $radius-sm;
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
 }
 
-/* ========================================
-   ANIMATIONS
-   ======================================== */
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+::selection {
+  background: var(--accent);
+  color: var(--deep);
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 96px 32px;
+
+  @media (max-width: 719px) {
+    padding: 64px 20px;
   }
 }
 
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
+.section-title {
+  margin-bottom: 40px;
+  font-size: clamp(34px, 5vw, 50px);
+  color: var(--accent);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 9px 22px 7px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-family: var(--heading);
+  font-size: 16px;
+  text-decoration: none;
+  color: var(--accent);
+
+  &:hover {
+    background: var(--accent);
+    color: var(--deep);
   }
-  50% {
-    opacity: 0.5;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
+.tag {
+  display: inline-block;
+  padding: 6px 12px 4px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font: 400 13px/1.2 var(--heading);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
-/* Utility Animation Classes */
-.fade-in {
-  animation: fadeIn 0.6s $ease-smooth;
-}
-
-.slide-up {
-  animation: slideUp 0.6s $ease-smooth;
-}
-
-.pulse {
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.float {
-  animation: float 3s ease-in-out infinite;
 }
