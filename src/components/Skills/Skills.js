@@ -53,7 +53,7 @@ const Skills = () => {
                 id={`skill-tab-${skill.id}`}
                 type="button"
                 role="tab"
-                className={`rotary-icon${skill.todo ? ' is-todo' : ''}`}
+                className={`rotary-icon${skill.todo ? ' is-todo' : ''}${Array.isArray(skill.icon) ? ' is-pair' : ''}`}
                 style={{ '--at': `${(index * 360) / skillsData.length}deg` }}
                 aria-selected={index === active}
                 aria-controls="skill-face"
@@ -62,7 +62,9 @@ const Skills = () => {
                 tabIndex={index === active ? 0 : -1}
                 onClick={() => select(index)}
               >
-                <FontAwesomeIcon icon={skill.icon} />
+                {[].concat(skill.icon).map((icon) => (
+                  <FontAwesomeIcon key={icon.iconName} icon={icon} />
+                ))}
               </button>
             ))}
           </div>

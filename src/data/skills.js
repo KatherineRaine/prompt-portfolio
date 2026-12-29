@@ -2,8 +2,11 @@ import {
   faGit, faJava, faJenkins, faJira, faJs, faPython, faReact, faUnity
 } from '@fortawesome/free-brands-svg-icons';
 import { faDatabase } from '@fortawesome/free-solid-svg-icons';
-import { siInductiveAutomation, siRockwellAutomation } from './brandIcons';
+import {
+  codAzureDevOps, siClaude, siGithubCopilot, siInductiveAutomation, siRockwellAutomation
+} from './brandIcons';
 
+// icon: one icon, or a list of two to show side by side.
 // projects: ids from projects.js. work: ids from experience.js.
 // Both show as tags under the description, in different colours.
 // todo: true marks a skill that still needs its description.
@@ -117,8 +120,8 @@ Version control has been essential in all my work experiences, and I've learned 
   },
   {
     id: 'jira',
-    name: 'Jira & Grooming',
-    icon: faJira,
+    name: 'Jira & Azure DevOps',
+    icon: [faJira, codAzureDevOps],
     proficiency: 80,
     yearsExperience: '2+',
     category: 'Tools',
@@ -163,6 +166,16 @@ These experiences taught me the value of continuous integration and how automati
     todo: true, // TODO: write the description (Studio 5000, ladder logic)
     description: '',
     work: ['brock'],
+    tags: []
+  },
+  {
+    id: 'ai',
+    name: 'AI Tools: Claude & Copilot',
+    icon: [siClaude, siGithubCopilot],
+    category: 'AI & Automation',
+    todo: true, // TODO: write the description
+    description: '',
+    projects: ['ai-dispatch', 'portfolio'],
     tags: []
   }
 ];

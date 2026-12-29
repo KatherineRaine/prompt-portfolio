@@ -125,6 +125,14 @@
   pointer-events: none;
 }
 
+// Two logos share one hole, side by side.
+.rotary-icon.is-pair {
+  grid-auto-flow: column;
+  place-content: center;
+  gap: 0.14em;
+  font-size: calc(var(--hole) * 0.36);
+}
+
 .rotary-icon:hover {
   color: var(--text);
 }
@@ -371,6 +379,13 @@
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     transform: rotateY(calc(var(--at) + var(--angle))) translateZ(var(--radius));
+  }
+
+  // The wheel's faces are tall, so there they stack.
+  .rotary-icon.is-pair {
+    grid-auto-flow: row;
+    gap: 12px;
+    font-size: 44px;
   }
 
   .rotary-icon[aria-selected='true'] {
