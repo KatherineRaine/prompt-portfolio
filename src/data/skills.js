@@ -130,7 +130,7 @@ Version control has been essential in all my work experiences, and I've learned 
 I'm comfortable with creating and managing tickets, sprint planning, backlog grooming, and using JQL (Jira Query Language) for advanced searches and filtering. I understand the importance of clear ticket descriptions, acceptance criteria, and proper estimation.
 
 This experience has taught me valuable skills in agile methodologies, project management, and cross-functional team communication.`,
-    work: ['mchp', 'esg', 'bgc'],
+    work: ['mchp', 'esg', 'bgc', 'brock'],
     tags: ['Jira', 'Agile', 'Sprint Planning', 'JQL', 'Atlassian']
   },
   {
@@ -176,6 +176,7 @@ These experiences taught me the value of continuous integration and how automati
     todo: true, // TODO: write the description
     description: '',
     projects: ['ai-dispatch', 'portfolio'],
+    work: ['brock'],
     tags: []
   }
 ];
