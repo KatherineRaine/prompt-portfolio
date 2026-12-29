@@ -1,47 +1,73 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import SkillCard from './SkillCard';
-import SkillDetail from './SkillDetail';
+import React, { useRef } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { skillsData } from '../../data/skills';
+import SkillFace from './SkillFace';
+import useRotary from './useRotary';
 import './Skills.scss';
 
 const Skills = () => {
-  const [selectedSkill, setSelectedSkill] = useState(null);
+  const { ref, active, dragging, select, handlers } = useRotary(skillsData.length);
+  const tabs = useRef([]);
 
-  const handleSkillClick = (skill) => {
-    if (selectedSkill?.id === skill.id) {
-      setSelectedSkill(null);
-    } else {
-      setSelectedSkill(skill);
-    }
+  const onKeyDown = (event) => {
+    const last = skillsData.length - 1;
+    const next = {
+      ArrowRight: active + 1,
+      ArrowDown: active + 1,
+      ArrowLeft: active - 1,
+      ArrowUp: active - 1,
+      Home: 0,
+      End: last
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const index = (next + skillsData.length) % skillsData.length;
+    select(index);
+    tabs.current[index].focus({ preventScroll: true });
   };
 
   return (
-    <div className="skills">
-      <div className="container">
-        <motion.h2
-          className="section-title gradient-text"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          Technical Skills
-        </motion.h2>
+    <div className="skills-rotary">
+      <header className="rotary-header">
+        <h2>My Skills</h2>
+        <span className="rotary-arrow" aria-hidden="true" />
+      </header>
 
-        <div className="skills-grid">
-          {skillsData.map((skill, index) => (
-            <SkillCard
-              key={skill.id}
-              skill={skill}
-              isActive={selectedSkill?.id === skill.id}
-              onClick={() => handleSkillClick(skill)}
-              index={index}
-            />
-          ))}
+      <div className="rotary-stage">
+        <div
+          ref={ref}
+          className={`rotary${dragging ? ' is-dragging' : ''}`}
+          {...handlers}
+        >
+          <div
+            className="rotary-ring"
+            role="tablist"
+            aria-label="Skills"
+            onKeyDown={onKeyDown}
+          >
+            {skillsData.map((skill, index) => (
+              <button
+                key={skill.id}
+                ref={(el) => { tabs.current[index] = el; }}
+                id={`skill-tab-${skill.id}`}
+                type="button"
+                role="tab"
+                className="rotary-icon"
+                style={{ '--at': `${(index * 360) / skillsData.length}deg` }}
+                aria-selected={index === active}
+                aria-controls="skill-face"
+                aria-label={skill.name}
+                title={skill.name}
+                tabIndex={index === active ? 0 : -1}
+                onClick={() => select(index)}
+              >
+                <FontAwesomeIcon icon={skill.icon} />
+              </button>
+            ))}
+          </div>
         </div>
 
-        <SkillDetail skill={selectedSkill} />
+        <SkillFace skill={skillsData[active]} />
       </div>
     </div>
   );

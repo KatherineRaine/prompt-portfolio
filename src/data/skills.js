@@ -1,8 +1,13 @@
+import {
+  faGit, faJava, faJenkins, faJira, faJs, faPython, faReact, faUnity
+} from '@fortawesome/free-brands-svg-icons';
+import { faDatabase } from '@fortawesome/free-solid-svg-icons';
+
 export const skillsData = [
   {
     id: 'unity',
     name: 'Unity & C#',
-    icon: '🎮',
+    icon: faUnity,
     proficiency: 90,
     yearsExperience: '3+',
     category: 'Game Development',
@@ -16,7 +21,7 @@ At BGC Engineering, I got to work in a more industry development environment. I 
   {
     id: 'python',
     name: 'Python',
-    icon: '🐍',
+    icon: faPython,
     proficiency: 85,
     yearsExperience: '5+',
     category: 'Backend',
@@ -30,7 +35,7 @@ Some projects I've completed include: a dice roll simulator with statistical ana
   {
     id: 'java',
     name: 'Java',
-    icon: '☕',
+    icon: faJava,
     proficiency: 80,
     yearsExperience: '4+',
     category: 'Backend',
@@ -44,7 +49,7 @@ This project really solidified my understanding of data structures and algorithm
   {
     id: 'javascript',
     name: 'JavaScript & TypeScript',
-    icon: '⚡',
+    icon: faJs,
     proficiency: 75,
     yearsExperience: '3+',
     category: 'Frontend',
@@ -58,7 +63,7 @@ I've also started incorporating TypeScript into my workflow for better type safe
   {
     id: 'react',
     name: 'React.js',
-    icon: '⚛️',
+    icon: faReact,
     proficiency: 70,
     yearsExperience: '1+',
     category: 'Frontend',
@@ -72,7 +77,7 @@ Currently, I'm also learning React Native by building a weather app with a frien
   {
     id: 'databases',
     name: 'Databases & SQL',
-    icon: '🗄️',
+    icon: faDatabase,
     proficiency: 75,
     yearsExperience: '3+',
     category: 'Backend',
@@ -86,7 +91,7 @@ I also took a database design course in 2023 where I learned about BCNF (Boyce-C
   {
     id: 'git',
     name: 'Git',
-    icon: '🔀',
+    icon: faGit,
     proficiency: 85,
     yearsExperience: '5+',
     category: 'Tools',
@@ -100,7 +105,7 @@ Version control has been essential in all my work experiences, and I've learned 
   {
     id: 'jira',
     name: 'Jira & Grooming',
-    icon: '📋',
+    icon: faJira,
     proficiency: 80,
     yearsExperience: '2+',
     category: 'Tools',
@@ -114,7 +119,7 @@ This experience has taught me valuable skills in agile methodologies, project ma
   {
     id: 'jenkins',
     name: 'Jenkins & Groovy',
-    icon: '🔧',
+    icon: faJenkins,
     proficiency: 70,
     yearsExperience: '2+',
     category: 'DevOps',

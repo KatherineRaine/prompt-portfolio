@@ -1,219 +1,361 @@
-@import '../../styles/variables';
-@import '../../styles/mixins';
+// Skills rotary. Colours and type come from the original site (raine-and-sleek).
+// Desktop: a dial with the description inside it.
+// Under 720px: an edge-on wheel with the description below it.
 
-.skills {
-  color: $text-primary;
+@font-face {
+  font-family: 'Nexa Heavy';
+  src: url('../../assets/fonts/Nexa-Heavy.ttf') format('truetype');
+  font-display: swap;
+}
 
-  .section-title {
-    font-size: $fs-h1;
-    text-align: center;
-    margin-bottom: $spacing-3xl;
+@font-face {
+  font-family: 'Nexa Extra Light';
+  src: url('../../assets/fonts/Nexa-ExtraLight.ttf') format('truetype');
+  font-display: swap;
+}
 
-    @include tablet {
-      font-size: calc($fs-h1 * 0.8);
-      margin-bottom: $spacing-2xl;
-    }
+.section-skills {
+  display: block;
+  padding: 0;
+  background: #3b2c35;
+}
+
+.section-skills::before {
+  content: none;
+}
+
+.skills-rotary {
+  --mint: #a5ffd6;
+  --plum: #563456;
+  --rim: #45293f;
+  --well: #2f222a;
+  --muted: #b9a3ba;
+  --header: 84px;
+  --dial: clamp(600px, calc(100vh - var(--header) - 52px), 940px);
+  --rim-width: calc(var(--dial) * 0.122);
+  --hole: calc(var(--dial) * 0.088);
+  --face: calc(var(--dial) - var(--rim-width) * 2);
+  --inset: calc(var(--face) * 0.045);
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background: #3b2c35;
+  color: #fff;
+  overflow: hidden;
+}
+
+.skills-rotary * {
+  box-sizing: border-box;
+}
+
+.rotary-header {
+  position: relative;
+  z-index: 3;
+  height: var(--header);
+  display: grid;
+  place-items: center;
+  background: #352f3b;
+  border-bottom: 3px solid var(--mint);
+}
+
+.rotary-header h2 {
+  margin: 0;
+  font: 400 44px/1 'Nexa Heavy', sans-serif;
+  color: var(--mint);
+}
+
+.rotary-arrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 38px;
+  height: 27px;
+  transform: translateX(-50%);
+  background: var(--mint);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.rotary-stage {
+  position: relative;
+  width: var(--dial);
+  height: var(--dial);
+  margin: 18px auto 30px;
+}
+
+.rotary {
+  --angle: 0deg;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--rim);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.28),
+    0 18px 40px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rotary.is-dragging,
+.rotary.is-dragging .rotary-icon {
+  cursor: grabbing;
+}
+
+// Tick marks between the icons, turning with the dial.
+.rotary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: rotate(var(--angle));
+  background: repeating-conic-gradient(
+    from -0.35deg,
+    rgba(165, 255, 214, 0.5) 0deg 0.7deg,
+    transparent 0.7deg 8deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 97.6%, #000 97.8% 99.4%, transparent 99.6%);
+  mask: radial-gradient(closest-side, transparent 97.6%, #000 97.8% 99.4%, transparent 99.6%);
+}
+
+.rotary-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--hole);
+  height: var(--hole);
+  margin: calc(var(--hole) / -2) 0 0 calc(var(--hole) / -2);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--well);
+  box-shadow: inset 0 4px 9px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: var(--muted);
+  font-size: calc(var(--hole) * 0.56);
+  line-height: 1;
+  cursor: pointer;
+  // Out to the rim at its place on the dial, then turned back upright.
+  transform:
+    rotate(calc(var(--at) + var(--angle)))
+    translateY(calc((var(--dial) - var(--rim-width)) / -2))
+    rotate(calc((var(--at) + var(--angle)) * -1));
+  transition: color 0.2s, box-shadow 0.2s;
+}
+
+.rotary-icon svg {
+  display: block;
+  width: 1.1em;
+  height: 1em;
+  pointer-events: none;
+}
+
+.rotary-icon:hover {
+  color: #fff;
+}
+
+.rotary-icon[aria-selected='true'] {
+  color: var(--mint);
+  box-shadow: inset 0 4px 9px rgba(0, 0, 0, 0.55), 0 0 0 3px var(--mint);
+}
+
+.rotary-icon:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.rotary-face {
+  position: absolute;
+  top: var(--rim-width);
+  left: var(--rim-width);
+  width: var(--face);
+  height: var(--face);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--plum);
+  box-shadow: 0 0 0 5px var(--well), 0 4px 16px 5px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+// Two floats that leave a circle between them, so the lines follow the dial.
+.face-edge {
+  width: 50%;
+  height: 100%;
+  shape-image-threshold: 0.5;
+  pointer-events: none;
+}
+
+.face-edge-left {
+  float: left;
+  shape-outside: radial-gradient(
+    circle at 100% 50%,
+    transparent calc(var(--face) / 2 - var(--inset)),
+    #000 calc(var(--face) / 2 - var(--inset) + 1px)
+  );
+}
+
+.face-edge-right {
+  float: right;
+  shape-outside: radial-gradient(
+    circle at 0% 50%,
+    transparent calc(var(--face) / 2 - var(--inset)),
+    #000 calc(var(--face) / 2 - var(--inset) + 1px)
+  );
+}
+
+.face-text {
+  animation: skill-in 0.25s ease-out;
+}
+
+.rotary-face h3 {
+  margin: 0 0 0.35em;
+  font: 400 calc(var(--dial) * 0.036)/1.15 'Nexa Heavy', sans-serif;
+  color: var(--mint);
+}
+
+.rotary-face p {
+  margin: 0 0 0.6em;
+  font: 300 clamp(14px, calc(var(--dial) * 0.0205), 18px)/1.45 'Nexa Extra Light', sans-serif;
+  color: #fff;
+}
+
+.rotary-face p:last-child {
+  margin-bottom: 0;
+}
+
+// Fallback when a description is too long for the circle: it scrolls.
+.rotary-face.is-overflowing {
+  overflow-y: auto;
+  padding: calc(var(--face) * 0.13) calc(var(--face) * 0.15);
+}
+
+.rotary-face.is-overflowing .face-edge {
+  display: none;
+}
+
+@keyframes skill-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 719px) {
+  .skills-rotary {
+    --header: 68px;
+    --radius: min(46vw, 190px);
+    --panel: calc(var(--radius) * 0.728);
   }
 
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: $spacing-lg;
-    margin-bottom: $spacing-2xl;
-
-    @include tablet {
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: $spacing-md;
-    }
-
-    @include mobile {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .rotary-header h2 {
+    font-size: 32px;
   }
 
-  .skill-card {
-    @include glass-card;
-    padding: $spacing-xl $spacing-lg;
-    text-align: center;
-    cursor: pointer;
-    transition: all $transition-medium;
+  .rotary-stage {
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+
+  .rotary {
     position: relative;
+    inset: auto;
+    width: calc(var(--radius) * 2);
+    height: 132px;
+    margin: 34px auto 0;
+    border-radius: 10px;
+    background: var(--well);
+    box-shadow: 0 0 0 5px var(--well), 0 10px 24px rgba(0, 0, 0, 0.4);
+    perspective: 1100px;
     overflow: hidden;
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: $gradient-coral-yellow;
-      transform: scaleX(0);
-      transition: transform $transition-medium;
-    }
-
-    &:hover::before,
-    &.active::before {
-      transform: scaleX(1);
-    }
-
-    &.active {
-      border-color: rgba($coral, 0.5);
-      box-shadow: $shadow-glow;
-    }
-
-    @include tablet {
-      padding: $spacing-lg $spacing-md;
-    }
-
-    .skill-icon {
-      font-size: 3rem;
-      margin-bottom: $spacing-md;
-
-      @include tablet {
-        font-size: 2.5rem;
-      }
-    }
-
-    .skill-name {
-      font-size: $fs-h3;
-      margin-bottom: $spacing-xs;
-      color: $text-primary;
-
-      @include tablet {
-        font-size: calc($fs-h3 * 0.85);
-      }
-
-      @include mobile {
-        font-size: calc($fs-h3 * 0.75);
-      }
-    }
-
-    .skill-category {
-      font-size: $fs-small;
-      color: $accent;
-      font-weight: $fw-medium;
-    }
+    touch-action: pan-y;
   }
 
-  .skill-detail {
-    margin-top: $spacing-xl;
-    padding: $spacing-2xl;
-    overflow: hidden;
+  // The wheel curves away into shadow at both sides.
+  .rotary::before {
+    z-index: 2;
+    border-radius: 0;
+    transform: none;
+    -webkit-mask: none;
+    mask: none;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(24, 14, 21, 0.92),
+      transparent 34% 66%,
+      rgba(24, 14, 21, 0.92)
+    );
+  }
 
-    @include tablet {
-      padding: $spacing-xl;
-    }
+  .rotary-ring {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: translateZ(calc(var(--radius) * -1));
+  }
 
-    @include mobile {
-      padding: $spacing-lg;
-    }
+  .rotary-icon {
+    top: 0;
+    width: var(--panel);
+    height: 100%;
+    margin: 0 0 0 calc(var(--panel) / -2);
+    border-radius: 0;
+    background: var(--rim);
+    box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.1), inset -2px 0 0 rgba(0, 0, 0, 0.4);
+    font-size: 56px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: rotateY(calc(var(--at) + var(--angle))) translateZ(var(--radius));
+  }
 
-    .skill-detail-header {
-      margin-bottom: $spacing-xl;
+  .rotary-icon[aria-selected='true'] {
+    background: var(--plum);
+    box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.1), inset -2px 0 0 rgba(0, 0, 0, 0.4);
+  }
 
-      .skill-detail-title {
-        display: flex;
-        align-items: center;
-        gap: $spacing-md;
-        margin-bottom: $spacing-lg;
+  .rotary-icon:focus-visible {
+    outline-offset: -6px;
+    border-radius: 0;
+  }
 
-        .skill-detail-icon {
-          font-size: 2.5rem;
+  // The arrow reaches down to the wheel.
+  .rotary-arrow {
+    height: 40px;
+  }
 
-          @include mobile {
-            font-size: 2rem;
-          }
-        }
+  .rotary-face,
+  .rotary-face.is-overflowing {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 28px 0 0;
+    padding: 26px 20px 40px;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    text-align: left;
+  }
 
-        h3 {
-          font-size: $fs-h2;
-          margin: 0;
-          @include gradient-text($gradient-turquoise-slate);
+  .face-edge {
+    display: none;
+  }
 
-          @include tablet {
-            font-size: calc($fs-h2 * 0.85);
-          }
-        }
-      }
+  .rotary-face h3 {
+    font-size: 28px;
+    text-align: center;
+  }
 
-      .skill-detail-meta {
-        display: flex;
-        align-items: center;
-        gap: $spacing-md;
-        flex-wrap: wrap;
+  .rotary-face p {
+    max-width: 60ch;
+    margin: 0 auto 1em;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
 
-        .experience {
-          font-size: $fs-body;
-          color: $text-secondary;
-          font-weight: $fw-medium;
-          background: rgba($turquoise, 0.1);
-          padding: $spacing-xs $spacing-md;
-          border-radius: $radius-full;
-        }
-
-        .proficiency-bar {
-          flex: 1;
-          min-width: 200px;
-          height: 8px;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: $radius-full;
-          overflow: hidden;
-
-          @include mobile {
-            min-width: 100%;
-          }
-
-          .proficiency-fill {
-            height: 100%;
-            background: $gradient-coral-yellow;
-            border-radius: $radius-full;
-          }
-        }
-
-        .proficiency-text {
-          font-size: $fs-body;
-          color: $accent;
-          font-weight: $fw-bold;
-          min-width: 45px;
-        }
-      }
-    }
-
-    .skill-detail-content {
-      margin-bottom: $spacing-lg;
-
-      p {
-        margin-bottom: $spacing-md;
-        color: $text-secondary;
-        line-height: 1.8;
-
-        &:last-child {
-          margin-bottom: 0;
-        }
-      }
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: $spacing-sm;
-
-      .skill-tag {
-        display: inline-block;
-        padding: $spacing-xs $spacing-md;
-        background: rgba($turquoise, 0.15);
-        color: $text-primary;
-        border-radius: $radius-full;
-        font-size: $fs-small;
-        border: 1px solid rgba($turquoise, 0.3);
-        transition: all $transition-fast;
-
-        &:hover {
-          background: rgba($turquoise, 0.25);
-          border-color: rgba($turquoise, 0.5);
-        }
-      }
-    }
+@media (prefers-reduced-motion: reduce) {
+  .face-text {
+    animation: none;
   }
 }
