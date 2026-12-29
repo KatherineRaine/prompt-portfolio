@@ -2,6 +2,10 @@ import {
   faGit, faJava, faJenkins, faJira, faJs, faPython, faReact, faUnity
 } from '@fortawesome/free-brands-svg-icons';
 import { faDatabase } from '@fortawesome/free-solid-svg-icons';
+import { siInductiveAutomation, siRockwellAutomation } from './brandIcons';
+
+// projects: ids from projects.js, shown as tags under the description.
+// todo: true marks a skill that still needs its description.
 
 export const skillsData = [
   {
@@ -16,6 +20,7 @@ export const skillsData = [
 While at Eastside Games, I was responsible for debugging and maintaining four games at once. I utilized a lot of Unity-specific components including Addressables and Editor Scripts.
 
 At BGC Engineering, I got to work in a more industry development environment. I also worked with WPF applications in C#. Most recently, I created a VR escape room game which was my first time working with the XR Interaction Toolkit. I've become quite familiar with tracking, continuous movement, and interaction mapping for 3D objects and UI.`,
+    projects: ['spare-vr'],
     tags: ['Unity', 'C#', 'VR', 'XR Toolkit', 'Game Development', 'Addressables']
   },
   {
@@ -44,6 +49,7 @@ Some projects I've completed include: a dice roll simulator with statistical ana
 My first major project in Java was a dungeon map generator I created in 2020. It uses recursive space partitioning to divide a large space into smaller rooms, random point placement within those rooms, rectangle generation to define room boundaries, and Prim's algorithm to create a minimum spanning tree connecting all the rooms.
 
 This project really solidified my understanding of data structures and algorithms, and taught me the importance of considering edge cases and writing maintainable code.`,
+    projects: ['dungeon-gen'],
     tags: ['Java', 'OOP', 'Algorithms', 'Data Structures', 'JUnit']
   },
   {
@@ -58,6 +64,7 @@ This project really solidified my understanding of data structures and algorithm
 I became particularly skilled with D3.js, creating various data visualizations including choropleth maps, parallel coordinates plots, and sunburst diagrams. These projects taught me how to work with complex data transformations and create interactive, responsive visualizations.
 
 I've also started incorporating TypeScript into my workflow for better type safety and improved code quality in larger projects.`,
+    projects: ['portfolio'],
     tags: ['JavaScript', 'TypeScript', 'Node.js', 'D3.js', 'REST APIs']
   },
   {
@@ -72,6 +79,7 @@ I've also started incorporating TypeScript into my workflow for better type safe
 I learned about different approaches to navigation (NavLinks vs useState for state management) and discovered the importance of component architecture and reusability. I also explored React's ecosystem including React Router, animation libraries, and styling approaches.
 
 Currently, I'm also learning React Native by building a weather app with a friend, which is helping me understand the differences between web and mobile development in the React ecosystem.`,
+    projects: ['portfolio'],
     tags: ['React', 'Hooks', 'State Management', 'Components', 'React Native']
   },
   {
@@ -129,5 +137,23 @@ At Eastside Games, I expanded my Jenkins knowledge by working with build automat
 
 These experiences taught me the value of continuous integration and how automation can significantly improve development workflows and catch issues early.`,
     tags: ['Jenkins', 'Groovy', 'CI/CD', 'Automation', 'Build Pipelines']
+  },
+  {
+    id: 'ignition',
+    name: 'Ignition',
+    icon: siInductiveAutomation,
+    category: 'Industrial Automation',
+    todo: true, // TODO: write the description
+    description: '',
+    tags: []
+  },
+  {
+    id: 'rockwell',
+    name: 'Rockwell PLCs & Studio 5000',
+    icon: siRockwellAutomation,
+    category: 'Industrial Automation',
+    todo: true, // TODO: write the description (Studio 5000, ladder logic)
+    description: '',
+    tags: []
   }
 ];

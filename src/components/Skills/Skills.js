@@ -37,6 +37,7 @@ const Skills = () => {
         <div
           ref={ref}
           className={`rotary${dragging ? ' is-dragging' : ''}`}
+          style={{ '--panel-ratio': 2 * Math.tan(Math.PI / skillsData.length) }}
           {...handlers}
         >
           <div
@@ -52,12 +53,12 @@ const Skills = () => {
                 id={`skill-tab-${skill.id}`}
                 type="button"
                 role="tab"
-                className="rotary-icon"
+                className={`rotary-icon${skill.todo ? ' is-todo' : ''}`}
                 style={{ '--at': `${(index * 360) / skillsData.length}deg` }}
                 aria-selected={index === active}
                 aria-controls="skill-face"
                 aria-label={skill.name}
-                title={skill.name}
+                data-name={skill.name}
                 tabIndex={index === active ? 0 : -1}
                 onClick={() => select(index)}
               >

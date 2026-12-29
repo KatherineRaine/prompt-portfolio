@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
+import { projectsData } from '../../data/projects';
 import { WHEEL_QUERY } from './useRotary';
 
 // Clear space kept above and below the text, as a share of the face.
@@ -30,6 +31,7 @@ const SkillFace = ({ skill }) => {
   const face = useRef(null);
   const text = useRef(null);
   const [fits, setFits] = useState(true);
+  const projects = projectsData.filter(({ id }) => skill.projects?.includes(id));
 
   useLayoutEffect(() => {
     const el = face.current;
@@ -77,9 +79,21 @@ const SkillFace = ({ skill }) => {
       <i className="face-edge face-edge-right" aria-hidden="true" />
       <div className="face-text" ref={text} key={skill.id}>
         <h3>{skill.name}</h3>
-        {skill.description.split('\n\n').map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        {skill.todo ? (
+          <p className="skill-todo"><b>To do</b> Description still to write.</p>
+        ) : (
+          skill.description.split('\n\n').map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))
+        )}
+        {projects.length > 0 && (
+          // TODO: turn these into links once the project pages are redone.
+          <ul className="skill-projects" aria-label="Projects">
+            {projects.map(({ id, title }) => (
+              <li key={id}>{title}</li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );
