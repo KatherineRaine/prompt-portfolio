@@ -1,4 +1,5 @@
 import React from 'react';
+import PlayfulName from './PlayfulName';
 import TypingText from './TypingText';
 import './Hero.scss';
 
@@ -16,7 +17,7 @@ const Hero = () => (
       <span>R</span>
     </div>
     <h1>
-      <small>Hi, I'm</small> Katherine Raine
+      <small>Hi, I'm</small> <PlayfulName name="Katherine Raine" />
     </h1>
     <TypingText phrases={roles} />
     <a className="button" href="#contact">Get in touch</a>

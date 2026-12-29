@@ -28,6 +28,37 @@
   }
 }
 
+.playful-name {
+  user-select: none;
+  -webkit-user-select: none;
+
+  .word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .word + .word {
+    margin-left: 0.26em;
+  }
+
+  .letter {
+    display: inline-block;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  // Colour arrives at once and fades out slowly.
+  .letter > span {
+    display: inline-block;
+    transition: color 0.6s;
+  }
+
+  .letter:hover > span {
+    transition-duration: 0.05s;
+  }
+}
+
 .hero-role {
   min-height: 1.4em;
   margin-top: 22px;
