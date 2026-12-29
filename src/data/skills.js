@@ -1,7 +1,7 @@
 import {
   faGit, faJava, faJenkins, faJira, faJs, faPython, faReact, faUnity
 } from '@fortawesome/free-brands-svg-icons';
-import { faDatabase } from '@fortawesome/free-solid-svg-icons';
+import { faCode, faDatabase } from '@fortawesome/free-solid-svg-icons';
 import {
   codAzureDevOps, siClaude, siGithubCopilot, siInductiveAutomation, siRockwellAutomation
 } from './brandIcons';
@@ -178,5 +178,13 @@ These experiences taught me the value of continuous integration and how automati
     projects: ['ai-dispatch', 'portfolio'],
     work: ['brock'],
     tags: []
+  },
+  {
+    id: 'other-languages',
+    name: 'Other Languages',
+    icon: faCode, // Pascal has no logo; the list can grow into a mix of them
+    category: 'Languages',
+    description: 'Pascal',
+    tags: ['Pascal']
   }
 ];
