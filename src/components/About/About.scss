@@ -25,25 +25,9 @@
   .about-intro {
     @include glass-card;
     padding: $spacing-xl;
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: $spacing-xl;
-    align-items: center;
 
     @include tablet {
-      grid-template-columns: 1fr;
-      gap: $spacing-lg;
       text-align: center;
-    }
-
-    .intro-image {
-      img {
-        width: 100%;
-        height: auto;
-        border-radius: $radius-lg;
-        box-shadow: $shadow-md;
-        border: 3px solid rgba($coral, 0.3);
-      }
     }
 
     .intro-text {
@@ -232,6 +216,58 @@
         &:last-child {
           margin-bottom: 0;
         }
+      }
+    }
+
+    .experience-projects {
+      details {
+        border-top: 1px solid $glass-border;
+
+        &:last-child {
+          border-bottom: 1px solid $glass-border;
+        }
+
+        &[open] summary::after {
+          transform: rotate(-135deg);
+        }
+      }
+
+      summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $spacing-md;
+        padding: $spacing-sm 0;
+        list-style: none;
+        cursor: pointer;
+        font-weight: $fw-semibold;
+        color: $text-primary;
+        transition: color $transition-fast;
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+
+        &::after {
+          content: '';
+          flex-shrink: 0;
+          width: 9px;
+          height: 9px;
+          margin-right: 4px;
+          border-right: 2px solid $accent;
+          border-bottom: 2px solid $accent;
+          transform: rotate(45deg);
+          transition: transform $transition-fast;
+        }
+
+        &:hover {
+          color: $accent;
+        }
+      }
+
+      p {
+        margin-bottom: $spacing-md;
+        color: $text-secondary;
       }
     }
 

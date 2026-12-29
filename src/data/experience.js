@@ -1,4 +1,17 @@
+// projects: collapsible sections at the bottom of a card, newest first.
 export const experienceData = [
+  {
+    id: 'brock',
+    company: 'Brock Solutions',
+    position: 'Role TBD', // TODO
+    period: 'December 2023 - Present',
+    projects: [
+      { id: 'bat-dashboard', title: 'BAT Operator Dashboard', description: 'TBD' },
+      { id: 'lap-iiot', title: 'LAP Ford IIoT', description: 'TBD' },
+      { id: 'oac-tank-farm', title: 'OAC Ford Tank Farm', description: 'TBD' },
+      { id: 'prince-rupert', title: 'Prince Rupert Grain', description: 'TBD' }
+    ]
+  },
   {
     id: 'bgc',
     company: 'BGC Engineering',

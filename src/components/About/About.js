@@ -26,9 +26,6 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="intro-image">
-              <img src="/assets/images/katherine-profile.jpg" alt="Katherine" />
-            </div>
             <div className="intro-text">
               <p>
                 I'm a recent Computer Science graduate from UBC with a passion for software development.
