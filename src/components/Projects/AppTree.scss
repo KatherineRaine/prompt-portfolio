@@ -1,0 +1,186 @@
+// Keeps the tracker's own dark look, whatever palette the site uses.
+.app-tree {
+  --tree-card: #16181b;
+  --tree-line: #2a2d32;
+  --tree-ink: #eceef0;
+  --tree-dim: #9ba1a9;
+  --tree-blue: #8fb8ff;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px 32px;
+  padding: 30px 32px 24px;
+  background: #0e0f11;
+  color: var(--tree-ink);
+  font: 400 16px/1.5 system-ui, Arial, sans-serif;
+
+  h3,
+  h4 {
+    margin: 0;
+    font: 600 26px/1.2 system-ui, Arial, sans-serif;
+  }
+
+  h4 {
+    font-size: 20px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .app-tree-top,
+  .app-note {
+    grid-column: 1 / -1;
+  }
+
+  .app-tree-top {
+    padding-right: 48px;
+  }
+
+  .app-tree-top p,
+  .app-note,
+  .app-empty,
+  dt {
+    color: var(--tree-dim);
+  }
+
+  .app-note {
+    font-size: 14px;
+  }
+
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 18px 20px;
+  }
+}
+
+.app-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  align-content: start;
+  gap: 14px 8px;
+
+  @media (max-width: 800px) {
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  }
+
+  button {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 9px;
+    padding: 10px 4px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  button:hover {
+    background: var(--tree-card);
+  }
+
+  button:focus-visible {
+    outline-color: #ff8f7d;
+    outline-offset: -1px;
+  }
+
+  .app-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 19px;
+    font-size: 23px;
+
+    @media (max-width: 800px) {
+      width: 64px;
+      height: 64px;
+    }
+  }
+
+  button[aria-pressed='true'] .app-icon {
+    outline: 3px solid var(--tree-blue);
+    outline-offset: 3px;
+  }
+}
+
+.app-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--tree-line);
+  border-radius: 13px;
+  background: #1d2024;
+  object-fit: cover;
+  font-weight: 600;
+}
+
+.app-details {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-height: 330px;
+  padding: 20px;
+  border: 1px solid var(--tree-line);
+  border-radius: 14px;
+  background: var(--tree-card);
+
+  dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 5px 0;
+  }
+
+  dd {
+    font-weight: 600;
+    text-align: right;
+  }
+}
+
+.app-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-empty {
+  align-self: center;
+  text-align: center;
+}
+
+.app-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--tree-dim);
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #555b64;
+  }
+
+  &.is-active::before {
+    background: #74c69a;
+  }
+}
+
+.app-share {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #1d2024;
+
+  i {
+    display: block;
+    height: 100%;
+    min-width: 3px;
+    background: var(--tree-blue);
+  }
+}

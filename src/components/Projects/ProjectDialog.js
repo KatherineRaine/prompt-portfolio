@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faDownload, faExternalLinkAlt, faPlay, faTimes } from '@fortawesome/free-solid-svg-icons';
+import AppTree from './AppTree';
 
 const linkTypes = [
   { key: 'github', label: 'View code', icon: faGithub },
@@ -21,7 +22,7 @@ const ProjectDialog = ({ project, onClose }) => {
   return (
     <dialog
       ref={ref}
-      className="project-dialog"
+      className={`project-dialog${project.appTree ? ' is-wide' : ''}`}
       aria-labelledby="project-dialog-title"
       onClose={onClose}
       onClick={(event) => event.target === ref.current && ref.current.close()}
@@ -35,7 +36,9 @@ const ProjectDialog = ({ project, onClose }) => {
         <FontAwesomeIcon icon={faTimes} />
       </button>
 
-      {project.video ? (
+      {project.appTree ? (
+        <AppTree />
+      ) : project.video ? (
         // Nothing downloads until play is pressed.
         <video src={project.video} poster={project.image} preload="none" controls loop playsInline />
       ) : (

@@ -1,4 +1,26 @@
+// appTree: shows the interactive app tree at the top, in place of a video.
 export const projectsData = [
+  {
+    id: 'ai-dispatch',
+    title: 'AI Dispatch', // working title
+    subtitle: 'Running Projects with AI',
+    description: `AI Dispatch is how I run my projects with Claude. Every project has its own space, so a new chat can pick up where the last one left off.
+
+When Claude finishes a piece of work, it logs how many tokens it used. That adds up to a picture of where the effort is going, project by project. Counts are measured where possible and marked with a star where they're partly estimated.
+
+Above is its app tree: everything Claude and I are building together, as a snapshot from the real tracker.`,
+    techStack: ['Claude', 'JavaScript', 'HTML & CSS'],
+    category: 'AI & Automation',
+    image: '/assets/images/projects/ai-dispatch.png',
+    video: null,
+    appTree: true,
+    links: {},
+    features: [
+      'One place for every project',
+      'Token usage logged by project and chat',
+      'Shared context, so each new chat starts informed'
+    ]
+  },
   {
     id: 'portfolio',
     title: 'Portfolio Website',
