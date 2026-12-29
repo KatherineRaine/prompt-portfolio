@@ -136,6 +136,11 @@
     color: var(--muted);
   }
 
+  .role {
+    font-family: var(--heading);
+    color: var(--accent-2);
+  }
+
   summary::-webkit-details-marker {
     display: none;
   }

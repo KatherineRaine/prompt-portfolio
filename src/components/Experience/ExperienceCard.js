@@ -10,7 +10,7 @@ const ExperienceCard = ({ experience }) => (
       {experience.logo && <img src={experience.logo} alt="" />}
       <div>
         <h4>{experience.company}</h4>
-        <p className="position">{experience.position}</p>
+        {experience.position && <p className="position">{experience.position}</p>}
         <p className="period">{experience.period}</p>
       </div>
     </header>
@@ -32,6 +32,7 @@ const ExperienceCard = ({ experience }) => (
             <summary>
               <span>
                 {project.title}
+                <small className="role">{project.role}</small>
                 <small>{project.period}</small>
               </span>
             </summary>

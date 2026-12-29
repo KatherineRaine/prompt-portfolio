@@ -3,13 +3,37 @@ export const experienceData = [
   {
     id: 'brock',
     company: 'Brock Solutions',
-    position: 'Role TBD', // TODO
+    // No position here: each project has its own role.
     period: 'December 2023 - Present',
     projects: [
-      { id: 'bat-dashboard', title: 'BAT Operator Dashboard', period: 'December 2026 - Present', description: 'TBD' },
-      { id: 'lap-iiot', title: 'LAP Ford IIoT', period: 'December 2025 - Present', description: 'TBD' },
-      { id: 'oac-tank-farm', title: 'OAC Ford Tank Farm', period: 'November 2025 - January 2026', description: 'TBD' },
-      { id: 'prince-rupert', title: 'Prince Rupert Grain', period: 'December 2023 - December 2025', description: 'TBD' }
+      {
+        id: 'bat-dashboard',
+        title: 'BAT Operator Dashboard',
+        role: 'Software Developer',
+        period: 'December 2026 - Present',
+        description: 'TBD'
+      },
+      {
+        id: 'lap-iiot',
+        title: 'LAP Ford IIoT',
+        role: 'Software Development Lead',
+        period: 'December 2025 - Present',
+        description: 'TBD'
+      },
+      {
+        id: 'oac-tank-farm',
+        title: 'OAC Ford Tank Farm',
+        role: 'Software Developer',
+        period: 'November 2025 - January 2026',
+        description: 'TBD'
+      },
+      {
+        id: 'prince-rupert',
+        title: 'Prince Rupert Grain',
+        role: 'Software Developer',
+        period: 'December 2023 - December 2025',
+        description: 'TBD'
+      }
     ]
   },
   {

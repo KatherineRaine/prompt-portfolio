@@ -3,7 +3,8 @@ import {
 } from '@fortawesome/free-brands-svg-icons';
 import { faCode, faDatabase } from '@fortawesome/free-solid-svg-icons';
 import {
-  codAzureDevOps, siClaude, siGithubCopilot, siInductiveAutomation, siRockwellAutomation
+  codAzureDevOps, siClaude, siGithubCopilot, siHaskell, siInductiveAutomation,
+  siRockwellAutomation
 } from './brandIcons';
 
 // icon: one icon, or a list of two to show side by side.
@@ -182,9 +183,9 @@ These experiences taught me the value of continuous integration and how automati
   {
     id: 'other-languages',
     name: 'Other Languages',
-    icon: faCode, // Pascal has no logo; the list can grow into a mix of them
+    icon: [siHaskell, faCode], // faCode stands in for Pascal, which has no logo
     category: 'Languages',
-    description: 'Pascal',
-    tags: ['Pascal']
+    description: 'Pascal, Haskell',
+    tags: ['Pascal', 'Haskell']
   }
 ];
