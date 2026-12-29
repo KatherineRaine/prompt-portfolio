@@ -1,21 +1,25 @@
 import React from 'react';
+import TypingText from './TypingText';
 import './Hero.scss';
+
+const roles = [
+  'Software Developer',
+  'C# & Unity Developer',
+  'Python Developer',
+  'Full-Stack Engineer'
+];
 
 const Hero = () => (
   <div className="hero">
-    <div className="hero-text">
-      <h1>
-        Hi,<br />
-        I'm Katherine Raine<br />
-        Software Developer
-      </h1>
-      <p>C# &amp; Unity, Python and full-stack development</p>
-      <a className="button" href="#contact">Get in touch</a>
-    </div>
     <div className="hero-mark" aria-hidden="true">
       <span>K</span>
       <span>R</span>
     </div>
+    <h1>
+      <small>Hi, I'm</small> Katherine Raine
+    </h1>
+    <TypingText phrases={roles} />
+    <a className="button" href="#contact">Get in touch</a>
   </div>
 );
 

@@ -4,7 +4,8 @@ import {
 import { faDatabase } from '@fortawesome/free-solid-svg-icons';
 import { siInductiveAutomation, siRockwellAutomation } from './brandIcons';
 
-// projects: ids from projects.js, shown as tags under the description.
+// projects: ids from projects.js. work: ids from experience.js.
+// Both show as tags under the description, in different colours.
 // todo: true marks a skill that still needs its description.
 
 export const skillsData = [
@@ -21,6 +22,7 @@ While at Eastside Games, I was responsible for debugging and maintaining four ga
 
 At BGC Engineering, I got to work in a more industry development environment. I also worked with WPF applications in C#. Most recently, I created a VR escape room game which was my first time working with the XR Interaction Toolkit. I've become quite familiar with tracking, continuous movement, and interaction mapping for 3D objects and UI.`,
     projects: ['spare-vr'],
+    work: ['esg', 'bgc'],
     tags: ['Unity', 'C#', 'VR', 'XR Toolkit', 'Game Development', 'Addressables']
   },
   {
@@ -35,6 +37,7 @@ At BGC Engineering, I got to work in a more industry development environment. I 
 I've worked extensively with libraries like pandas, NumPy, Matplotlib, SciPy, pillow, pip, and pytest. During my time at Microchip, I wrote automated tests in Python and managed dependencies for the team's test suite.
 
 Some projects I've completed include: a dice roll simulator with statistical analysis, word counting and frequency analysis tools, k-means clustering implementation, gradient descent optimization, SIFT feature detection, and Laplacian pyramid image processing.`,
+    work: ['mchp', 'bgc'],
     tags: ['Python', 'NumPy', 'pandas', 'ML', 'Data Science', 'Testing']
   },
   {
@@ -94,6 +97,7 @@ Currently, I'm also learning React Native by building a weather app with a frien
 At BGC Engineering, I expanded my knowledge to include NoSQL databases, specifically working with Cloud Firestore for data storage and real-time updates.
 
 I also took a database design course in 2023 where I learned about BCNF (Boyce-Codd Normal Form) principles and designed a travel itinerary manager. Additionally, I studied Prolog and Datalog through a functional languages course, which gave me a different perspective on data querying and logic programming.`,
+    work: ['mchp', 'bgc'],
     tags: ['SQL', 'NoSQL', 'Firestore', 'Database Design', 'Prolog', 'Datalog']
   },
   {
@@ -108,6 +112,7 @@ I also took a database design course in 2023 where I learned about BCNF (Boyce-C
 My Git skills go beyond basic commits and pushes. I'm proficient with stashing changes, rebasing for cleaner history, cherry-picking specific commits, and resolving merge conflicts. I've also worked with Git LFS for large file tracking and troubleshot various Git issues including credential management, buffer size limitations, and timeout problems.
 
 Version control has been essential in all my work experiences, and I've learned the importance of clean commit history, meaningful commit messages, and proper branching strategies.`,
+    work: ['mchp', 'esg', 'bgc'],
     tags: ['Git', 'GitHub', 'Version Control', 'GitKraken', 'Git LFS']
   },
   {
@@ -122,6 +127,7 @@ Version control has been essential in all my work experiences, and I've learned 
 I'm comfortable with creating and managing tickets, sprint planning, backlog grooming, and using JQL (Jira Query Language) for advanced searches and filtering. I understand the importance of clear ticket descriptions, acceptance criteria, and proper estimation.
 
 This experience has taught me valuable skills in agile methodologies, project management, and cross-functional team communication.`,
+    work: ['mchp', 'esg', 'bgc'],
     tags: ['Jira', 'Agile', 'Sprint Planning', 'JQL', 'Atlassian']
   },
   {
@@ -136,6 +142,7 @@ This experience has taught me valuable skills in agile methodologies, project ma
 At Eastside Games, I expanded my Jenkins knowledge by working with build automation for Unity projects. This included creating platform-specific builds, generating asset bundles, and automating uploads to Game Center for iOS.
 
 These experiences taught me the value of continuous integration and how automation can significantly improve development workflows and catch issues early.`,
+    work: ['mchp', 'esg'],
     tags: ['Jenkins', 'Groovy', 'CI/CD', 'Automation', 'Build Pipelines']
   },
   {
@@ -145,6 +152,7 @@ These experiences taught me the value of continuous integration and how automati
     category: 'Industrial Automation',
     todo: true, // TODO: write the description
     description: '',
+    work: ['brock'],
     tags: []
   },
   {
@@ -154,6 +162,7 @@ These experiences taught me the value of continuous integration and how automati
     category: 'Industrial Automation',
     todo: true, // TODO: write the description (Studio 5000, ladder logic)
     description: '',
+    work: ['brock'],
     tags: []
   }
 ];

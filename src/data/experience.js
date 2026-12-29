@@ -49,6 +49,7 @@ I spent most of my time fixing bugs in these games. Some of my other responsibil
   {
     id: 'mchp',
     company: 'Microchip Technologies',
+    tag: 'Microchip', // shorter name for the skill tags
     position: 'Test Automation Engineer',
     period: 'January - April 2021',
     logo: '/assets/images/experience-mchp.png',

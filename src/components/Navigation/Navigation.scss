@@ -43,11 +43,23 @@
   }
 
   @media (max-width: 719px) {
-    padding: 0 8px 0 20px;
+    padding: 0 2vw 0 3.5vw;
+
+    .nav-home {
+      padding-right: 4px;
+      font-size: clamp(16px, 5vw, 22px);
+    }
 
     ul a {
-      padding: 3px 9px 0;
-      font-size: 14px;
+      padding: 3px clamp(3px, 1.45vw, 12px) 0;
+      font-size: clamp(11px, 3.4vw, 15px);
     }
+  }
+}
+
+// On the narrowest phones the links need the whole bar.
+@media (max-width: 345px) {
+  .site-nav .nav-home {
+    display: none;
   }
 }

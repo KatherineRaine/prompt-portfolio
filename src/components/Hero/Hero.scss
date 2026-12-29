@@ -1,55 +1,74 @@
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 32px;
-  max-width: 1300px;
+  justify-content: center;
   min-height: calc(100vh - var(--nav));
-  margin: 0 auto;
-  padding: 40px 32px;
+  padding: 40px 20px;
   overflow: hidden;
+  text-align: center;
 
   h1 {
-    font-size: clamp(34px, 4.4vw, 60px);
-  }
-
-  p {
-    margin: 22px 0 30px;
-    color: var(--muted);
-  }
-}
-
-// Overlapping initials, after the original site's logo.
-.hero-mark {
-  position: relative;
-  justify-self: center;
-  width: 1.05em;
-  height: 0.98em;
-  font: 400 clamp(150px, 31vw, 440px)/1 var(--heading);
-
-  span {
-    position: absolute;
-    top: 0;
-    left: 0;
+    font-size: clamp(44px, 10.2vw, 148px);
+    line-height: 1;
     color: var(--accent);
   }
 
-  span:last-child {
-    top: 0.16em;
-    left: 0.42em;
-    color: var(--surface);
+  small {
+    display: block;
+    margin-bottom: 0.35em;
+    font-size: clamp(24px, 0.32em, 44px);
+    color: var(--text);
+  }
+
+  .button {
+    margin-top: 40px;
   }
 }
 
-@media (max-width: 719px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    padding: 24px 20px;
+.hero-role {
+  min-height: 1.4em;
+  margin-top: 22px;
+  font: 400 clamp(21px, 2.6vw, 36px)/1.4 var(--heading);
+
+  i {
+    display: inline-block;
+    width: 3px;
+    height: 0.95em;
+    margin-left: 5px;
+    vertical-align: -0.1em;
+    background: var(--accent);
+    animation: caret 1s steps(1) infinite;
+  }
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+// Overlapping initials behind the name, after the original site's logo.
+.hero-mark {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 1.12em;
+  height: 0.9em;
+  transform: translate(-50%, -50%);
+  font: 400 clamp(300px, min(62vw, 92vh), 900px)/1 var(--heading);
+
+  span {
+    position: absolute;
+    top: -0.08em;
+    left: 0;
+    color: var(--deep);
   }
 
-  .hero-mark {
-    order: -1;
-    justify-self: start;
+  span:last-child {
+    top: 0.06em;
+    left: 0.44em;
+    color: var(--surface);
   }
 }

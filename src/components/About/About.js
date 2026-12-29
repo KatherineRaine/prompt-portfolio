@@ -1,6 +1,4 @@
 import React from 'react';
-import ExperienceCard from './ExperienceCard';
-import { experienceData } from '../../data/experience';
 import './About.scss';
 
 const About = () => (
@@ -20,13 +18,6 @@ const About = () => (
         cardigans, or enjoying summer days.
       </p>
     </div>
-
-    <h3 className="about-subtitle">Work Experience</h3>
-    <ol className="timeline">
-      {experienceData.map((experience) => (
-        <ExperienceCard key={experience.id} experience={experience} />
-      ))}
-    </ol>
   </div>
 );
 

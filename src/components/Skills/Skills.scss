@@ -4,7 +4,7 @@
 
 .skills-rotary {
   --header: 64px;
-  --dial: clamp(628px, calc(100vh - var(--nav) - var(--header) - 52px), 940px);
+  --dial: clamp(652px, calc(100vh - var(--nav) - var(--header) - 52px), 940px);
   --rim-width: calc(var(--dial) * 0.122);
   --hole: calc(var(--dial) * 0.088);
   --face: calc(var(--dial) - var(--rim-width) * 2);
@@ -195,8 +195,8 @@
 }
 
 .rotary-face p {
-  margin: 0 0 0.6em;
-  font: 300 clamp(14px, calc(var(--dial) * 0.0205), 18px)/1.45 var(--body);
+  margin: 0 0 0.5em;
+  font: 300 clamp(14px, calc(var(--dial) * 0.0205), 18px)/1.4 var(--body);
   color: var(--text);
 }
 
@@ -204,7 +204,7 @@
   margin-bottom: 0;
 }
 
-.skill-projects {
+.skill-tags {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -212,14 +212,24 @@
 }
 
 // Inline, so the tags follow the curve like the text does.
-.skill-projects li {
+.skill-tags li {
   display: inline-block;
   margin: 4px 4px 0;
   padding: 6px 12px 5px;
-  border: 1px solid var(--accent);
+  border: 1px solid currentColor;
   border-radius: 99px;
   font: 400 clamp(13px, calc(var(--dial) * 0.017), 15px)/1.2 var(--heading);
+}
+
+.skill-tags .is-project {
   color: var(--accent);
+}
+
+// Work is filled, so the two kinds differ by more than colour.
+.skill-tags .is-work {
+  border-color: var(--accent-2);
+  background: var(--accent-2);
+  color: var(--deep);
 }
 
 .skill-todo b {

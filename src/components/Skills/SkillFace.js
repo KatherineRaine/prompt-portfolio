@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
+import { experienceData } from '../../data/experience';
 import { projectsData } from '../../data/projects';
 import { WHEEL_QUERY } from './useRotary';
 
@@ -31,7 +32,15 @@ const SkillFace = ({ skill }) => {
   const face = useRef(null);
   const text = useRef(null);
   const [fits, setFits] = useState(true);
-  const projects = projectsData.filter(({ id }) => skill.projects?.includes(id));
+  // TODO: link these once the project and work pages are redone.
+  const tags = [
+    ...projectsData
+      .filter(({ id }) => skill.projects?.includes(id))
+      .map(({ id, title }) => ({ id, name: title, type: 'project' })),
+    ...experienceData
+      .filter(({ id }) => skill.work?.includes(id))
+      .map(({ id, company, tag }) => ({ id, name: tag || company, type: 'work' }))
+  ];
 
   useLayoutEffect(() => {
     const el = face.current;
@@ -86,11 +95,13 @@ const SkillFace = ({ skill }) => {
             <p key={paragraph}>{paragraph}</p>
           ))
         )}
-        {projects.length > 0 && (
-          // TODO: turn these into links once the project pages are redone.
-          <ul className="skill-projects" aria-label="Projects">
-            {projects.map(({ id, title }) => (
-              <li key={id}>{title}</li>
+        {tags.length > 0 && (
+          <ul className="skill-tags" aria-label="Where I used it">
+            {tags.map(({ id, name, type }) => (
+              <li key={id} className={`is-${type}`}>
+                <span className="visually-hidden">{type === 'work' ? 'Work: ' : 'Project: '}</span>
+                {name}
+              </li>
             ))}
           </ul>
         )}
