@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { paletteColors, palettes } from '../../data/palettes';
 import './PalettePicker.scss';
 
-const STORE = 'portfolio-palette';
+const STORE = 'portfolio-palette-teal';
 const HEX = /^#[0-9a-f]{6}$/i;
 const original = palettes[0].colors;
 
@@ -93,7 +93,10 @@ const PalettePicker = () => {
       document.documentElement.style.setProperty(key, value);
     });
     try {
-      localStorage.setItem(STORE, JSON.stringify(colors));
+      // Only a changed palette is remembered, so a new site default always shows.
+      const changed = paletteColors.some(({ key }) => colors[key] !== original[key]);
+      if (changed) localStorage.setItem(STORE, JSON.stringify(colors));
+      else localStorage.removeItem(STORE);
     } catch {
       // Private windows can refuse storage; the picker still works.
     }

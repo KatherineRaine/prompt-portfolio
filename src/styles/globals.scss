@@ -14,13 +14,13 @@
 }
 
 :root {
-  --bg: #3b2c35;
-  --surface: #563456;
-  --deep: #2f222a;
-  --accent: #a5ffd6;
-  --accent-2: #ffdfaf;
+  --bg: #12363a;
+  --surface: #1f5357;
+  --deep: #0b2427;
+  --accent: #ffb980;
+  --accent-2: #f7e3a1;
   --text: #ffffff;
-  --muted: #c4b0c5;
+  --muted: #b4d1cf;
 
   // Mixed from the palette, so they follow it.
   --line: color-mix(in srgb, var(--text) 18%, transparent);
