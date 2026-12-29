@@ -116,8 +116,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 12px;
     min-height: 52px;
+    padding: 10px 0;
     list-style: none;
     cursor: pointer;
     font-family: var(--heading);
@@ -125,6 +126,14 @@
     &:hover {
       color: var(--accent);
     }
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--body);
+    font-size: 14px;
+    color: var(--muted);
   }
 
   summary::-webkit-details-marker {

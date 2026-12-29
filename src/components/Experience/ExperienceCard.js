@@ -29,7 +29,12 @@ const ExperienceCard = ({ experience }) => (
       <div className="experience-projects">
         {experience.projects.map((project) => (
           <details key={project.id}>
-            <summary>{project.title}</summary>
+            <summary>
+              <span>
+                {project.title}
+                <small>{project.period}</small>
+              </span>
+            </summary>
             {paragraphs(project.description)}
           </details>
         ))}

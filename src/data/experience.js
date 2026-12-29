@@ -6,10 +6,10 @@ export const experienceData = [
     position: 'Role TBD', // TODO
     period: 'December 2023 - Present',
     projects: [
-      { id: 'bat-dashboard', title: 'BAT Operator Dashboard', description: 'TBD' },
-      { id: 'lap-iiot', title: 'LAP Ford IIoT', description: 'TBD' },
-      { id: 'oac-tank-farm', title: 'OAC Ford Tank Farm', description: 'TBD' },
-      { id: 'prince-rupert', title: 'Prince Rupert Grain', description: 'TBD' }
+      { id: 'bat-dashboard', title: 'BAT Operator Dashboard', period: 'December 2026 - Present', description: 'TBD' },
+      { id: 'lap-iiot', title: 'LAP Ford IIoT', period: 'December 2025 - Present', description: 'TBD' },
+      { id: 'oac-tank-farm', title: 'OAC Ford Tank Farm', period: 'November 2025 - January 2026', description: 'TBD' },
+      { id: 'prince-rupert', title: 'Prince Rupert Grain', period: 'December 2023 - December 2025', description: 'TBD' }
     ]
   },
   {
